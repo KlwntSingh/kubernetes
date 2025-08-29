@@ -117,6 +117,7 @@ type NestedPendingOperations interface {
 
 // NewNestedPendingOperations returns a new instance of NestedPendingOperations.
 func NewNestedPendingOperations(exponentialBackOffOnError bool) NestedPendingOperations {
+	klog.Infof("kulwant nestedoperation backvalue: %v", exponentialBackOffOnError)
 	g := &nestedPendingOperations{
 		operations:                []operation{},
 		exponentialBackOffOnError: exponentialBackOffOnError,
@@ -180,11 +181,15 @@ func (grm *nestedPendingOperations) Run(
 				operationName:    generatedOperations.OperationName,
 				expBackoff:       exponentialbackoff.ExponentialBackoff{},
 			})
+		klog.Infof("kulwant pending operations length: %v", len(grm.operations))
 	}
 
 	go func() (eventErr, detailedErr error) {
 		// Handle unhandled panics (very unlikely)
 		defer k8sRuntime.HandleCrash()
+		defer func() {
+			klog.Infof("kulwant before possible crash %v %v %v", generatedOperations.OperationName, opKey.volumeName, opKey.podName)
+		}()
 		// Handle completion of and error, if any, from operationFunc()
 		defer grm.operationComplete(opKey, &detailedErr)
 		return generatedOperations.Run()

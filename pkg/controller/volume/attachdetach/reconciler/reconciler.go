@@ -112,7 +112,7 @@ func (rc *reconciler) Run(ctx context.Context) {
 }
 
 // reconciliationLoopFunc this can be disabled via cli option disableReconciliation.
-// It periodically checks whether the attached volumes from actual state
+// // It periodically checks whether the attached volumes from actual state
 // are still attached to the node and update the status if they are not.
 func (rc *reconciler) reconciliationLoopFunc(ctx context.Context) func(context.Context) {
 	return func(ctx context.Context) {

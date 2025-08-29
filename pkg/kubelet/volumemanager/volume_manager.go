@@ -299,6 +299,7 @@ func (vm *volumeManager) Run(ctx context.Context, sourcesReady config.SourcesRea
 
 	metrics.Register(vm.actualStateOfWorld, vm.desiredStateOfWorld, vm.volumePluginMgr)
 
+	klog.InfoS("kulwant: volume manager run")
 	<-ctx.Done()
 	klog.InfoS("Shutting down Kubelet Volume Manager")
 }

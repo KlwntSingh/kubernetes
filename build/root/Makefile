@@ -82,7 +82,7 @@ define ALL_HELP_INFO
 # Example:
 #   make
 #   make all
-#   make all WHAT=cmd/kubelet GOFLAGS=-v
+#   make all WHAT=cmd/kubelet GOFLAGS=-v DBG=1
 #   make all DBG=1
 #     Note: Specify DBG=1 for building unstripped binaries, which allows you to
 #     use code debugging tools like delve. When DBG is unspecified, it defaults

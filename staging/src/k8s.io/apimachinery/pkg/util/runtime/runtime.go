@@ -32,7 +32,7 @@ var (
 	// true. It's exposed so components can optionally set to false
 	// to restore prior behavior. This flag is mostly used for tests to validate
 	// crash conditions.
-	ReallyCrash = true
+	ReallyCrash = false
 )
 
 // PanicHandlers is a list of functions which will be invoked when a panic happens.
@@ -55,7 +55,7 @@ func HandleCrash(additionalHandlers ...func(interface{})) {
 				handler(r)
 			}
 		}
-
+		klog.Info("kulwant: HandleCrash") // crash it not happening here.
 		handleCrash(context.Background(), r, additionalHandlersWithContext...)
 	}
 }

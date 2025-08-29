@@ -20,6 +20,8 @@ package types
 import (
 	"errors"
 
+	"k8s.io/klog/v2"
+
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/apimachinery/pkg/util/runtime"
 	"k8s.io/mount-utils"
@@ -74,10 +76,15 @@ func (o *GeneratedOperations) Run() (eventErr, detailedErr error) {
 		defer o.EventRecorderFunc(&eventErr)
 	}
 	// Handle panic, if any, from operationFunc()
-	defer runtime.RecoverFromPanic(&detailedErr)
+	defer WrapperAroundPanicHandler(o, &detailedErr)
 
 	context = o.OperationFunc()
 	return context.EventErr, context.DetailedErr
+}
+
+func WrapperAroundPanicHandler(o *GeneratedOperations, detailedErr *error) {
+	klog.Infof("kulwant WrapperAroundPanicHandler before operation func %v", o.OperationName)
+	runtime.RecoverFromPanic(detailedErr)
 }
 
 // FailedPrecondition error indicates CSI operation returned failed precondition
